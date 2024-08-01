@@ -45,8 +45,9 @@ If the first dataset shows a high degree of agreement with the second, but the s
 If the match between the two datasets is low, then both datasets can be considered as bad quality. However, a lower level of agreement in both datsets also increases the potential for conflation in the next chapter, as different characteristics are then combined into one data set.
 
 The following table is from [Koukoletsos et al.](https://www.geog.leeds.ac.uk/groups/geocomp/2011/papers/koukoletsos.pdf) which can also help intepreting the results:
+
 | Percentage OSM Matching | Percentage GIP Matching | Percentage Matching mixed | Meaning                            |
-|-------------------------|-------------------- ----|---------------------------|------------------------------------|
+|-------------------------|-------------------------|---------------------------|------------------------------------|
 | High                    | High                    | High                      | Datasets agree with each other     |
 | High                    | Low                     | Low                       | GIP dataset denser                 |
 | Low                     | High                    | Low                       | OSM dataset denser                 |

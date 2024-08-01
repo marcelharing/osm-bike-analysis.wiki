@@ -1,0 +1,24 @@
+# OpenStreetMap Bicycle Quality Analysis
+
+## Basics
+This notebook makes use of many different libraries. The most important are the [GeoPandas](https://geopandas.org) and [OSMNX](https://osmnx.readthedocs.io/en/stable/) libraries. GeoPandas stores data in tables, each row one feature object. For the data representation are different types of geometry available. In this notebook, all feature objects are stored as LineStrings. This is a sequence of points that form a line, represented by a list of coordinates. MultiLineStrings are a special form of LineStrings and consists of a collection of LineStrings.
+
+The second library, OSMNX, can be used to generate graphs. Graphs are a mathematical model and are structured as a node-edge model. Roads and paths represent the edges, intersections the nodes. This model can be used to perform many topological analyses.
+The datasets to be analysed also use a (different) data model. This will be explained in the following chapters.
+
+The notebook also uses two web APIs. The most important is Overpass, a web API that allows users to retrieve and filter specific OSM object features and download them directly from the OSM servers. Using Overpass and defining queries requires some background information about OSM attributes and the Web API. If you don't want to spend time on this, you don't have to, as three cycling infrastructure classes are predefined already. But if you do, you can edit the type of infrastructure you want to analyse to suit your needs.
+
+### OSM Data Model
+
+The OSM data model consists of three primary elements: nodes, ways, and relations. Nodes represent points, with a unique identifier, latitude, and longitude. Ways are ordered lists of nodes that represent lines or polygons.
+The data is made of feature objects (just called feature in this documentation), representing one geometry with random attributes. The attributes describes the feature and what it is representing in real world. All attributes can be choosen arbitrarly. 
+
+### GIP Data Model
+
+The GIP data model is more complex than the OSM data model. It consists of several file types, but for this notebook the GIS dataset in GeoPackage format is used. It contains, among other things, a layer with turn use relations (link relations to all edges at nodes, i.e. junctions) and a layer with individual lanes (called LinearUse). Another layer contains only cycling infrastructure and is derived from the LinearUse layer (called Radvis).
+
+The Radvis LineStrings are edges representing the cycling infrastructure. They are segmented and not directly connected and therefore not routable. The TurnUse LineStrings connect the Radvis LineStrings at intersections. However, if you use them to connect the Radvis LineStrings, you don't get a classic Node Edge Model, because the TurnUse Lines connect at intersections with all multiple possibilities, resulting in no intersecting node point. Therefore, you can create your own Node Edge Model in this notebook.
+
+<img src="https://i.imgur.com/BsPna5b.png" alt="drawing" width="600"/>
+
+The image above shows the data model based on the GIS dataset. As you can see, the red (Radvis layer) and blue (TurnUse layer) layers alone are not routable and form no classical Node Edge Model. The green lines form a classical Node Edge Model.

@@ -1,4 +1,11 @@
 # Theory Basics
+## Quality Analysis at Geodata and VGI
+
+Volunteered Geographic Information (VGI) and OpenStreetMap (OSM) data is becoming more and more popular. Therefore the quality of VGI and OSM data is a topic that has become a discipline in its own right within geography. VGI data are collected and shared by non-professionals and therefore quality issues arise, although studies have shown that OSM data are quite good and demonstrate the potential of OSM as a data source. In addition to the classical quality characteristics defined by ISO standards, new characteristics such as trustworthiness, credibility or data history have been considered. These characteristics are specific to VGI and address the community or individual users. 
+
+Another trend is the increasing use of bicycles as a sustainable means of transport. Appropriate apps and applications are used for this, but they also require corresponding geodata. OSM data is generally used in this case then. More studies have been conducted recently, but there are still relatively few studies that have focused on the topic of data quality and bicycle networks.
+
+## Technical Overview
 The notebooks makes use of many different libraries. The most important are the [GeoPandas](https://geopandas.org) and [OSMNX](https://osmnx.readthedocs.io/en/stable/) libraries. GeoPandas stores data in tables, each row one feature object. For the data representation are different types of geometry available. In the notebooks, all feature objects are stored as LineStrings. This is a sequence of points that form a line, represented by a list of coordinates. MultiLineStrings are a special form of LineStrings and consists of a collection of LineStrings.
 
 The second library, OSMNX, can be used to generate graphs. Graphs are a mathematical model and are structured as a node-edge model. Roads and paths represent the edges, intersections the nodes. This model can be used to perform many topological analyses.

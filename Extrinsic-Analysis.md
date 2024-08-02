@@ -22,7 +22,7 @@ In this section the OSM data is loaded and preprocessed.
 
 ### Query Data and Classify Data
 
-Data is loaded with Overpass directly from the OSM servers. Overpass has its own query language. So the queries in the notebook are passed built with[Overpass Query Language](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL). OSM data can be retrieved with additional metadata using Overpass. This metadata shows for each feature when it was last edited and how many times it has been edited.
+Data is loaded with Overpass directly from the OSM servers. Overpass has its own query language. So the queries in the notebook are passed built with [Overpass Query Language](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL). OSM data can be retrieved with additional metadata using Overpass. This metadata shows for each feature when it was last edited and how many times it has been edited.
 
 The Overpass queries for the three infrastructure classes are classified in such a way that the classes are the same as the classes from the GIP data. The classes consist of OSM features with the following attributes:
 
@@ -105,18 +105,18 @@ The raw OSM data is saved in three (due to three infrastructure classes) OSM-XML
 
 All data is then saved in three dictionaries, one for each infrastructure class. Each dictionary, contains this keys and values:
 
-* 'query': The query statement to retrieve the data from OSM servers.
-* 'name': The name of the infrastructure class.
-* 'graph': Routable directed OSMNX graph. This graph is routable and represents the infrastructure in both directions (i.e. edges are bidirectional). It is projected and clipped to the study area (i.e. all nodes except the first one outside the study area of an edge are removed). Note that the bidirectional graphs edge directions are based on regular vehicle traffic (e.g. one way streets for cars are only represented as one edge instead of two). To analyse bicycle traffic, it is important to convert and use an undirected graph.
-* 'gdf_xml': A separate GeoDataFrame directly from the XML file.
+* _query_: The query statement to retrieve the data from OSM servers.
+* _name_: The name of the infrastructure class.
+* _graph_: Routable directed OSMNX graph. This graph is routable and represents the infrastructure in both directions (i.e. edges are bidirectional). It is projected and clipped to the study area (i.e. all nodes except the first one outside the study area of an edge are removed). Note that the bidirectional graphs edge directions are based on regular vehicle traffic (e.g. one way streets for cars are only represented as one edge instead of two). To analyse bicycle traffic, it is important to convert and use an undirected graph.
+* _gdf_xml_: A separate GeoDataFrame directly from the XML file.
 This GeoDataFrame includes 'version' and 'timestamp' columns, which are part of the Overpass API's meta output. Note that OSMNX does not provide this metadata. However, the XML-derived GeoDataFrame is not routable and contains the original number of OSM features. If there are no features, an empty GDF is created. It is projected and clipped to the study area directly where the study area polygon intersects the features with a buffer tolerance of 1.5m.
 
 Additionally a dictionary for all infrastructure classes together (total amount of features) is created. It is concatenated/composed from the three GeoDataFrames and graphs before. It contains the following keys and values:
 
-* 'name': The name of the infrastructure class.
-* 'graph': Routable directed OSMNX graph. This graph is routable and represents the infrastructure in both directions (i.e. edges are bidirectional). It is projected and clipped to the study area (i.e. all nodes except the first one outside the study area of an edge are removed). Note that the bidirectional graphs edge directions are based on regular vehicle traffic (e.g. one way streets for cars are only represented as one edge instead of two). To analyse bicycle traffic, it is important to convert and use an undirected graph.
-* 'gdf_xml': A separate GeoDataFrame directly from the XML file. This GeoDataFrame includes 'version' and 'timestamp' columns, which are part of the Overpass API's meta output. Note that OSMNX does not provide this metadata. However, the XML-derived GeoDataFrame is not routable and contains the original number of OSM features. To prevent errors, if there are no features an empty GDF is created. Like the other GDFs, it is projected and clipped to the study area directly where the study area polygon intersects the features with a buffer tolerance of 1.5m.
-* 'gdf_xml_dt': Same as gdf_xml but with datetime objects; folium can't handle datetime objects so there is a own GDF
+* _name_: The name of the infrastructure class.
+* _graph_: Routable directed OSMNX graph. This graph is routable and represents the infrastructure in both directions (i.e. edges are bidirectional). It is projected and clipped to the study area (i.e. all nodes except the first one outside the study area of an edge are removed). Note that the bidirectional graphs edge directions are based on regular vehicle traffic (e.g. one way streets for cars are only represented as one edge instead of two). To analyse bicycle traffic, it is important to convert and use an undirected graph.
+* _gdf_xml_: A separate GeoDataFrame directly from the XML file. This GeoDataFrame includes 'version' and 'timestamp' columns, which are part of the Overpass API's meta output. Note that OSMNX does not provide this metadata. However, the XML-derived GeoDataFrame is not routable and contains the original number of OSM features. To prevent errors, if there are no features an empty GDF is created. Like the other GDFs, it is projected and clipped to the study area directly where the study area polygon intersects the features with a buffer tolerance of 1.5m.
+* _gdf_xml_dt_: Same as gdf_xml but with datetime objects; folium can't handle datetime objects so there is a own GDF
 
 The graph is used for topological evaluations. In this notebook these are the Dangling Nodes Analysis (E2), Components Analysis (E3) and Missing Links Analysis. The graphs are in some ways a little bit different than the GeoDataFrames. The graph is directed (so the edges are bidirectional) and it is not directly clipped at the study area (it is clipped at the next edge outside the study area). Therefore for all other analyses, a GeoPandas GeoDataFrame is used.
 

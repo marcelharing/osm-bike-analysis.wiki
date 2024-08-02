@@ -1,4 +1,4 @@
-# Basics
+# Theory Basics
 The notebooks makes use of many different libraries. The most important are the [GeoPandas](https://geopandas.org) and [OSMNX](https://osmnx.readthedocs.io/en/stable/) libraries. GeoPandas stores data in tables, each row one feature object. For the data representation are different types of geometry available. In the notebooks, all feature objects are stored as LineStrings. This is a sequence of points that form a line, represented by a list of coordinates. MultiLineStrings are a special form of LineStrings and consists of a collection of LineStrings.
 
 The second library, OSMNX, can be used to generate graphs. Graphs are a mathematical model and are structured as a node-edge model. Roads and paths represent the edges, intersections the nodes. This model can be used to perform many topological analyses.

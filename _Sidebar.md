@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - **[Home](Home)**
-- **[Basics](Basics)**
+- **[Theory Basics](Theory-Basics)**
 - **[Intrinsic Analysis](Intrinsic-Analysis)**
 - **[Extrinsic Analysis](Extrinsic-Analysis)**
 - **[Feature Matching and Conflation](Feature-Matching-and-Conflation)**

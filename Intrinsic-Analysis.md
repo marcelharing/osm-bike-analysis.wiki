@@ -6,9 +6,9 @@ The notebook is divided into four main sections. In the first, the study area is
 
 ## P1: Data Preparation
 
-OSM Data is loaded with Overpass directly from the OSM servers in this chapter. Overpass has its own query language. So queries in notebook must be passed in [Overpass Query Language](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL). OSM data can be fetched with Overpass also with additional metadata. This metadata shows for every feature the time of the last edit and how often the feature has been already edited. The Overpass queries for the three infrastructure classes are created using the Overpass Turbo Wizard as helpful tool.
+OSM Data is loaded with Overpass directly from the OSM servers in this chapter. Overpass has its own query language. So queries in notebook must be passed in [Overpass Query Language](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL).  OSM data can be retrieved with additional metadata using Overpass. This metadata shows for each feature when it was last edited and how many times it has been edited. 
 
-All queries are already defined and nothing needs to be done anymore. But you can also analyse your own set of OSM attributes (for example, all one-way streets where bicycles can also travel against the one-way traffic flow). In order to do so, you have also to define your own infrastructure class. You can use the Overpass [Turbo Wizard](https://overpass-turbo.eu/) to do this. However, the query output should be in XML format `[out:xml] ` and return also metadata `out meta;` so it should look like this:
+All queries are already defined and nothing needs to be done anymore. But you can also analyse your own set of OSM attributes (for example, all one-way streets where bicycles can also travel against the one-way traffic flow). In order to do so, you have also to define your own infrastructure class. The query output should be in XML format `[out:xml] ` and return also metadata `out meta;` so it should look like this:
 ```[out:xml][timeout:200];
 area(id:{areaId})->.searchArea;
 (
@@ -20,6 +20,8 @@ out meta;
 > [!NOTE]
 > Note that if you select attributes that are already in the other queries, there may be duplicates when summed up to total bicycle infrastructure.
 
+> [!TIP]
+> The Overpass [Turbo Wizard](https://overpass-turbo.eu/) is used as a helpful tool to create the Overpass queries for the three infrastructure classes. You can also use it for your own queries. 
 
 ## E1: First Overview of Study Area and Bicycle Infrastructure
 
@@ -66,6 +68,9 @@ If you want to analyse your own infrastructure, you need to define a query again
 Overpass can return the version of a feature. The version indicates **how many times a feature has been edited**. Features in OSM are marked as edited if the geometry or attributes have been edited. Linus Law points out that "given enough eyeballs, all errors are shallow". In this context, this means that if more people edit something, there is a **chance of higher correctness**.
 
 The **distribution shows how many features have been edited and how often**. The 10% quantile shows that 10% of the features have at least the given version and 90% have a higher version. The distribution is finally shown in a histogram graphically.
+
+> [!TIP]
+> Try to compare the results with other places that are similar in size to better asses the contribution activity in one place. 
 
 For more background information to the relation of OSM version and correctness see:
 * Keßler, C., de Groot, R.T.A. (2013). Trust as a Proxy Measure for the Quality

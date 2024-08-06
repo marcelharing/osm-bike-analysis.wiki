@@ -96,7 +96,7 @@ All data is stored in dictionaries. This is a technical overview of which data i
 * [Intermodales Verkehrsreferenzsystem Österreich (GIP.at) Österreich, CC-BY 4.0](https://www.data.gv.at/katalog/dataset/3fefc838-791d-4dde-975b-a4131a54e7c5#resources)
 
 ## Basemaps
-The basemaps on the images are based on© [Thunderforest](https://www.thunderforest.com/) and © [Basemap.at](https://www.basemap.at/).
+The basemaps on the images are based on © [Thunderforest](https://www.thunderforest.com/) and © [Basemap.at](https://www.basemap.at/).
 
 ## Software
 The software and documentation is available under AGPL 3.0 license. It ontains software from [Vierø A. R., Vybornova A., Szell M.: BIKEDNA](https://github.com/anerv/BikeDNA/tree/main); AGPL 3.0; 

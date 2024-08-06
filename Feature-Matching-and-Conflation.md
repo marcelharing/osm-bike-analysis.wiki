@@ -77,3 +77,6 @@ So in a more practical context that means:
 
 > [!TIP]
 > If you really want to have a new dataset which is significantly better than the two input datasets, you have to check every "doubtful" segments carefully.
+
+> [!NOTE]
+> Due to limitations in Google Colab, it is not possible to perform the manual check there. As a solution, you can install the notebook on your desktop computer with Visual Studio Code as editor, or you can manually check all "doubtful" segments in a desktop GIS like QGIS.

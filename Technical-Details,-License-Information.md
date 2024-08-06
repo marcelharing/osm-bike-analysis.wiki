@@ -99,4 +99,4 @@ All data is stored in dictionaries. This is a technical overview of which data i
 The basemaps on the images are based on © [Thunderforest](https://www.thunderforest.com/) and © [Basemap.at](https://www.basemap.at/).
 
 ## Software
-The software and documentation is available under AGPL 3.0 license. It contains software from [Vierø A. R., Vybornova A., Szell M.: BIKEDNA](https://github.com/anerv/BikeDNA/tree/main) under AGPL 3.0; 
+The software and documentation is available under AGPL 3.0 license. It contains software from [Vierø A. R., Vybornova A., Szell M.: BIKEDNA](https://github.com/anerv/BikeDNA/tree/main) under AGPL 3.0.

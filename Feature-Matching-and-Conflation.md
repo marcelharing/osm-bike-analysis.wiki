@@ -53,7 +53,7 @@ The following table is from [Koukoletsos et al.](https://www.geog.leeds.ac.uk/gr
 | Low                     | High                    | Low                       | OSM dataset denser                 |
 | Low                     | Low                     | Low                       | Datasets contain different data    |
 
-# E2: Conflation
+## E2: Conflation
 
 In this last section a new dataset is created based on conflation. Conflating the two different datasets from OSM and GIP offers the advantage of creating a qualitatively better and more complete dataset.
 
@@ -80,3 +80,6 @@ So in a more practical context that means:
 
 > [!NOTE]
 > Due to limitations in Google Colab, it is not possible to perform the manual check there. As a solution, you can install the notebook on your desktop computer with Visual Studio Code as editor, or you can manually check all "doubtful" segments in a desktop GIS like QGIS.
+
+## Results
+This [HTML page](https://marcelharing.github.io/osm-bike-analysis/final_osm_checked.html) shows a sample result for the city of Innsbruck. OSM was chosen as the base model. All segments were conflated, but the "doubtful" ones were manually checked on the spot. This approach is more time-consuming, but you will get a much more complete and accurate dataset for any place in Austria.
